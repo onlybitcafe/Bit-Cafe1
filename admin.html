@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة الإدارة - الكافتيريا الذكية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>لوحة الإدارة</h1>
+    <nav>
+      <a href="index.html" class="admin-link">واجهة الطلاب</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>الطلبات</h2>
+      <div class="filters">
+        <select id="statusFilter">
+          <option value="all">كل الحالات</option>
+          <option value="pending">قيد التحضير</option>
+          <option value="ready">جاهز للاستلام</option>
+          <option value="completed">مكتمل</option>
+        </select>
+        <button id="exportCsv" class="secondary">تصدير CSV</button>
+        <button id="clearOrders" class="danger">مسح كل الطلبات (تجريبي)</button>
+      </div>
+      <div class="orders" id="orders"></div>
+    </section>
+  </main>
+
+  <template id="orderCardTpl">
+    <div class="order-card">
+      <div class="order-head">
+        <div>رقم الطلب: <b class="oid"></b></div>
+        <div class="meta"><span class="sname"></span> • <span class="sclass"></span></div>
+        <div class="time"></div>
+      </div>
+      <ul class="order-items"></ul>
+      <div class="order-foot">
+        <div>الإجمالي: <b class="total"></b> ر.س</div>
+        <div class="status-badge"></div>
+        <div class="actions">
+          <button data-action="to-pending" class="secondary">تحضير</button>
+          <button data-action="to-ready" class="primary">جاهز</button>
+          <button data-action="to-completed" class="secondary">تم</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="admin.js"></script>
+</body>
+</html>

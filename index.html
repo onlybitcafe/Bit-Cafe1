@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bit Cafe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <img src="images/logo.jpg" alt="Logo" class="logo" />
+    <h1>Bit Cafe</h1>
+    <nav>
+      <a href="admin.html" class="admin-link" title="لوحة الإدارة ">لوحة الإدارة</a>
+    </nav>
+  </header>
+
+  <section class="card student-card">
+  <h2>بيانات الطالب</h2>
+  <div class="student-fields">
+    <label>الاسم
+      <input id="studentName" type="text" placeholder="اكتب اسمك" />
+    </label>
+    <label>الصف/الفصل
+      <input id="studentClass" type="text" placeholder="مثال: ثالث/2" />
+    </label>
+  </div>
+</section>
+    <section class="card">
+      <h2>قائمة الطعام</h2>
+      <div class="filters">
+        <input id="search" type="search" placeholder="ابحث عن وجبة..." />
+        <select id="categoryFilter"></select>
+        <select id="healthFilter">
+          <option value="all">كل الخيارات</option>
+          <option value="healthy">صحي</option>
+          <option value="light">خفيف</option>
+          <option value="no_sugar">بدون سكر مضاف</option>
+        </select>
+      </div>
+      <div id="menuList" class="menu-grid"></div>
+    </section>
+
+    <aside class="card cart">
+      <h2>سلة الطلب</h2>
+      <div id="cartItems"></div>
+      <div class="cart-summary">
+        <div>الإجمالي: <span id="cartTotal">0</span> ر.س</div>
+        <button id="clearCart" class="secondary">تفريغ السلة</button>
+        <button id="placeOrder" class="primary">إرسال الطلب</button>
+      </div>
+      <p class="note">ملاحظة: تأكد من صحة اختياراتك قبل ارسال الطلب ،لايمكن تعديلها بعد الارسال 💖💖 </p>
+    </aside>
+  </main>
+
+  <dialog id="orderDialog">
+    <form method="dialog">
+      <h3>تم استلام طلبك 🎉</h3>
+      <p>رقم الطلب: <b id="orderIdText"></b></p>
+      <p>أظهر هذا الرقم عند الاستلام من الكافتيريا.</p>
+      <button>تم</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
